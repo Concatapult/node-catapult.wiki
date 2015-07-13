@@ -1,1 +1,10 @@
-Welcome to the node-catapult wiki!
+Welcome to the node-catapult wiki! Here you will find useful snippets for getting an even bigger head start on building your application.
+
+### Server
+
+- [Cookie Sessions](https://github.com/mindeavor/node-catapult/wiki/Cookie-Sessions)
+
+### Database
+
+- [Setting up Knex.js](https://github.com/mindeavor/node-catapult/wiki/Postgresql-with-Knex.js)
+- [A Pattern for your database model files](https://github.com/mindeavor/node-catapult/wiki/Postgresql-with-Knex.js#db-model-pattern)
