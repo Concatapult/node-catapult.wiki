@@ -1,3 +1,5 @@
+Getting Started:
+
 ```bash
 # Install dependencies
 $ npm install --save pg knex bluebird
@@ -179,3 +181,25 @@ util.inherits(Model.InvalidCredentials, Error)
 ```
 
 Now when you require this file, you can use `.signIn`, as well as all the other common model methods you define (`.create`, `.all`, etc.).
+
+## Example Use (with express.js)
+
+```javascript
+var User = require('./models/user')
+
+app.post('/sign-in', function (req, res) {
+  User.signIn(req.body.username, req.body.password)
+    .then(function(user) {
+      // Set session, etc.
+      res.send({ signedIn: true })
+    })
+    .catch(User.NotFound, function() {
+      res.status(400).send({ signedIn: false, error: 'username_not_found' })
+    })
+    .catch(User.InvalidCredentials, function() {
+      res.status(401).send({ signedIn: false, error: 'invalid_password' })
+    })
+})
+```
+
+In practice you may want to combine both `NotFound` and `InvalidCredentials` into one for better security.
