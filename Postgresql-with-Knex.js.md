@@ -164,7 +164,7 @@ var User = module.exports = Model('User', 'users', {
           return user
         }
         else {
-          return Promise.reject(new Model.InvalidCredentials())
+          return Promise.reject(new User.InvalidCredentials())
         }
       })
   }
@@ -172,12 +172,12 @@ var User = module.exports = Model('User', 'users', {
 })
 
 // Another custom error
-Model.InvalidCredentials = function InvalidCredentials() {
+User.InvalidCredentials = function InvalidCredentials() {
   Error.captureStackTrace(this, this.constructor)
   this.name = 'InvalidCredentials'
   this.message = modelName + ': not found.'
 }
-util.inherits(Model.InvalidCredentials, Error)
+util.inherits(User.InvalidCredentials, Error)
 ```
 
 Now when you require this file, you can use `.signIn`, as well as all the other common model methods you define (`.create`, `.all`, etc.).
