@@ -32,7 +32,7 @@ module.exports = {
 
 ## DB-Model Pattern
 
-Here is a useful pattern to get started with interacting with your database. It involves 3+ parts:
+Here is a useful pattern to get started with interacting with your database. It involves 3 parts:
 
 1. The `db.js` file. This is the file that makes the connection to the database.
 2. The `model.js` file. This is the file that contains all your common model methods.
