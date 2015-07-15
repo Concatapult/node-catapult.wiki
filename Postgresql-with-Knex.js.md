@@ -202,4 +202,4 @@ app.post('/sign-in', function (req, res) {
 })
 ```
 
-In practice you may want to combine both `NotFound` and `InvalidCredentials` into one for better security.
+In practice you may want to combine both `NotFound` and `InvalidCredentials` into one response for better security.
