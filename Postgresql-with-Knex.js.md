@@ -49,8 +49,8 @@ module.exports = {
 Here is a useful pattern to get started with interacting with your database. It involves 3 parts:
 
 1. The `db.js` file. This is the file that makes the connection to the database.
-2. The `model.js` file. This is the file that contains all your common model methods.
-3. The **models themselves** - user.js, comment.js, etc. Each of these models will mixin the common methods from `model.js`
+2. The `create-model.js` file. This is the file that contains all your common model methods.
+3. The **models themselves** - user.js, comment.js, etc. Each of these models will mixin the common methods from `create-model.js`
 
 ### db.js
 
@@ -80,9 +80,9 @@ knex.deleteEverything = function () {
 }
 ```
 
-### model.js
+### create-model.js
 
-Write the following in `server/lib/model.js`:
+Write the following in `server/lib/create-model.js`:
 
 ```javascript
 var db = require('../db.js')
@@ -169,12 +169,12 @@ First create the folder `server/models/` if it does not exist.
 As an example, let's create a `server/models/user.js` file:
 
 ```javascript
-var db = require('../lib/db.js')
+var db = require('../lib/db')
 var Promise = require('bluebird')
-var Model = require('../lib/model')
+var createModel = require('../lib/create-model')
 
 
-var User = module.exports = Model('User', 'users', {
+var User = module.exports = createModel('User', 'users', {
 
   signIn: function (username, password) {
     return User.findBy({ username: username })
