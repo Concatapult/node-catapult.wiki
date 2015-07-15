@@ -63,12 +63,17 @@ var fs      = require('fs')
 var path    = require('path')
 var Promise = require('bluebird')
 
+// Read configuration file
 var config = require('../knexfile.js')
+
+// Configure knex with the correct environment configuration
 var env = process.env.NODE_ENV || 'development'
 var knex = require('knex')(config[env])
 
+// Export knex as the db, which will be able to make database connections
 module.exports = knex
 
+// Testing function
 knex.deleteEverything = function () {
   // TODO: Delete data from all tables (useful for testing)
   // return knex('users').truncate()
@@ -86,6 +91,7 @@ var Promise = require('bluebird')
 
 module.exports = function (modelName, tablename, extras) {
 
+   // Initialize with methods common across all models
    var Model = {
 
     all: function () {
@@ -149,7 +155,7 @@ module.exports = function (modelName, tablename, extras) {
   }
   util.inherits(Model.InvalidArgument, Error)
 
-
+  // Finally, mix in any extra methods from caller (see next section for an example)
   return Object.assign(Model, extras)
 }
 ```
