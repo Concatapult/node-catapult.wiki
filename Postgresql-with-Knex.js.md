@@ -149,7 +149,7 @@ First create the folder `server/models/` if it does not exist.
 As an example, let's create a `server/models/user.js` file:
 
 ```javascript
-var db = require('../db.js')
+var db = require('../lib/db.js')
 var Promise = require('bluebird')
 var Model = require('../lib/model')
 
@@ -185,7 +185,7 @@ Now when you require this file, you can use `.signIn`, as well as all the other 
 ## Example Use (with express.js)
 
 ```javascript
-var User = require('./models/user')
+var User = require('../models/user')
 
 app.post('/sign-in', function (req, res) {
   User.signIn(req.body.username, req.body.password)
