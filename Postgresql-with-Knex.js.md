@@ -8,7 +8,7 @@ $ npm install --save pg knex bluebird
 $ knex init
 ```
 
-Open up the generated `knexfile.js`. I recommend commenting out the `staging` and `production` configuration. Configure your development environment to look something like this:
+Open up the generated `knexfile.js`. I recommend commenting out the `staging` and `production` configuration (for now). Configure your development environment to look something like this:
 
 ```javascript
 module.exports = {
