@@ -73,7 +73,7 @@ var knex = require('knex')(config[env])
 // Export knex as the db, which will be able to make database connections
 module.exports = knex
 
-// Testing function
+// Function for your testing suite
 knex.deleteEverything = function () {
   // TODO: Delete data from all tables (useful for testing)
   // return knex('users').truncate()
