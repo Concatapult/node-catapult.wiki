@@ -47,13 +47,13 @@ Write the following in `server/lib/db.js`:
 ```javascript
 var fs      = require('fs')
 var path    = require('path')
-var Promise = require('bluebird');
+var Promise = require('bluebird')
 
-var config = require('../../knexfile.js');
-var env = process.env.NODE_ENV || 'development';
-var knex = require('knex')(config[env]);
+var config = require('../knexfile.js')
+var env = process.env.NODE_ENV || 'development'
+var knex = require('knex')(config[env])
 
-module.exports = knex;
+module.exports = knex
 
 knex.deleteEverything = function () {
   // TODO: Delete data from all tables (useful for testing)
@@ -151,7 +151,7 @@ As an example, let's create a `server/models/user.js` file:
 ```javascript
 var db = require('../db.js')
 var Promise = require('bluebird')
-var Model = require('../lib/model');
+var Model = require('../lib/model')
 
 
 var User = module.exports = Model('User', 'users', {
