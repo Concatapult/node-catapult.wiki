@@ -68,15 +68,16 @@ var config = require('../knexfile.js')
 
 // Configure knex with the correct environment configuration
 var env = process.env.NODE_ENV || 'development'
-var knex = require('knex')(config[env])
+var db = require('knex')(config[env])
 
-// Export knex as the db, which will be able to make database connections
-module.exports = knex
+// Export the db object, which will be able to make database connections
+module.exports = db
 
 // Function for your testing suite
 knex.deleteEverything = function () {
+  if (env !== 'test') return Promise.reject();
   // TODO: Delete data from all tables (useful for testing)
-  // return knex('users').truncate()
+  // return db('users').truncate()
 }
 ```
 
