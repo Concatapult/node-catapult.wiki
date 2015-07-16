@@ -8,13 +8,13 @@ This guide will show you how to set up minimal, yet effective testing for your p
 
     $ npm install --save-dev mocha chai
 
-## The Test Folder
+## 1. The Test Folder
 
 Create a folder `test/` in your project directory. This is where all your test files will live.
 
 I recommend creating `test/client` and `test/server` folders as well.
 
-## The Test Helper
+## 2. The Test Helper
 
 Create a file `test/test-helper.js`. This is a file that sets up helpers for your tests to make them shorter and easier to read.
 
@@ -41,7 +41,7 @@ global.expect = chai.expect
 global.TestHelper = {}
 ```
 
-## The Executable
+## 3. The Executable
 
 Lastly, create a folder `.bin` in your project root directory. Then create a file `.bin/run-tests.sh` with the following contents:
 
