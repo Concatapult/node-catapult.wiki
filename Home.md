@@ -3,6 +3,7 @@ Welcome to the node-catapult wiki! Here you will find useful snippets for gettin
 ### Server
 
 - [Cookie Sessions](https://github.com/mindeavor/node-catapult/wiki/Cookie-Sessions)
+- [Testing with Mocha](https://github.com/mindeavor/node-catapult/wiki/Testing-with-Mocha-and-Chai)
 - [Docker Support](https://github.com/mindeavor/node-catapult/wiki/Docker-Support)
 
 ### Database
