@@ -27,7 +27,7 @@ app:
 ## Running using Docker
 
 ```bash
-$ docker-compose bulid
+$ docker-compose build
 $ docker-compose run app npm install
 $ docker-compose up
 ```
