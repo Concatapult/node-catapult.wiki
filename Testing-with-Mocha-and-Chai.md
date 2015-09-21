@@ -28,8 +28,8 @@ process.env.NODE_ENV = 'test'
 // Example:
 //  var User = require(__server + '/models/user.js')
 //
-global.__server = __dirname + '/server'
-global.__client = __dirname + '/client'
+global.__server = __dirname + '/../server'
+global.__client = __dirname + '/../client'
 
 // The following makes `expect` available in every test file
 // without the need to require chai.
