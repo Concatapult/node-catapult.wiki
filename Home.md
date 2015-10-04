@@ -9,6 +9,7 @@ Welcome to the node-catapult wiki! Here you will find useful snippets for gettin
 ### Client (Browser)
 
 - [ES6 / Babel transpiling](https://github.com/mindeavor/node-catapult/wiki/ES6-Babel-Support)
+- [SASS support](https://github.com/mindeavor/node-catapult/wiki/SASS-Support)
 
 ### Database
 
