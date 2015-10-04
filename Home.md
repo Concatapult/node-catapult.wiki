@@ -6,6 +6,10 @@ Welcome to the node-catapult wiki! Here you will find useful snippets for gettin
 - [Testing with Mocha](https://github.com/mindeavor/node-catapult/wiki/Testing-with-Mocha-and-Chai)
 - [Docker Support](https://github.com/mindeavor/node-catapult/wiki/Docker-Support)
 
+### Client (Browser)
+
+- [ES6 / Babel transpiling](https://github.com/mindeavor/node-catapult/wiki/ES6-Babel-Support)
+
 ### Database
 
 - [Setting up Knex.js](https://github.com/mindeavor/node-catapult/wiki/Postgresql-with-Knex.js)
