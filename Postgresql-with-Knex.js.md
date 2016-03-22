@@ -59,10 +59,6 @@ First create the folder `server/lib/` if it does not exist.
 Write the following in `server/lib/db.js`:
 
 ```javascript
-var fs      = require('fs')
-var path    = require('path')
-var Promise = require('bluebird')
-
 // Read configuration file
 var config = require('../knexfile.js')
 
@@ -74,7 +70,7 @@ var db = require('knex')(config[env])
 module.exports = db
 
 // Function for your testing suite
-knex.deleteEverything = function () {
+db.deleteEverything = function () {
   if (env !== 'test') return Promise.reject();
   // TODO: Delete data from all tables (useful for testing)
   // return db('users').truncate()
