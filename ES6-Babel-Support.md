@@ -15,3 +15,13 @@ app.get('/js/app-bundle.js',
     transform: [babelify]
   }))
 ```
+
+To use any babel transforms, simply install them. `babelify` will automatically pick them up using the code written above (unaltered).
+
+For example, if you want to use ES6 + React:
+
+```bash
+$ npm install --save babel-preset-es2015 babel-preset-react
+```
+
+and restart your server.
