@@ -1,5 +1,7 @@
 (code dump)
 
+## The Database Connection
+
 `lib/db.js` - This gives us a promisified way to make queries to the database.
 
 ```js
@@ -32,6 +34,7 @@ db.deleteEverything = function () {
 }
 ```
 
+## The Model "Class"
 
 `server/lib/model.js` - This will cover common db operations for a node type. Change to your liking :)
 
@@ -119,11 +122,11 @@ exports.firstResult = function (Model) {
 }
 ```
 
-## The Models Themselves
+## The Model Itself
 
-`server/models/user.js`
+`server/models/user.js` - An example of a User model.
 
-```
+```js
 var db = require('../lib/db')
 var Model = require('../lib/mode')
 
