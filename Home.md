@@ -14,3 +14,4 @@ Welcome to the node-catapult wiki! Here you will find useful snippets for gettin
 
 - [Setting up Knex.js](https://github.com/mindeavor/node-catapult/wiki/Postgresql-with-Knex.js)
 - [A Pattern for your database model files](https://github.com/mindeavor/node-catapult/wiki/Postgresql-with-Knex.js#db-model-pattern)
+- [Using Neo4j](https://github.com/mindeavor/node-catapult/wiki/Using-Neo4j)
