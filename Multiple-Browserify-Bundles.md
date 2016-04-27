@@ -51,3 +51,5 @@ and `client/public/admin.html`:
 </body>
 </html>
 ```
+
+All you need to do at this point is serve either `index.html` or `admin.html`, depending on your user's access permissions.
