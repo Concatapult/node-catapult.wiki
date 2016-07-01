@@ -2,7 +2,7 @@ Getting Started:
 
 ```bash
 # Install dependencies
-$ npm install --save pg knex bluebird
+$ npm install --save pg knex
 
 # Create knexfile.js
 $ knex init
