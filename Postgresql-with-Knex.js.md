@@ -114,7 +114,10 @@ module.exports = function (modelName, tablename) {
 
     create: function (attrs) {
       attrs.created_at = new Date()
-      return db(tablename).insert(attrs).return(attrs)
+      return db(tablename).insert(attrs).returning('id')
+        .then(function (rows) {
+          return Object.assign({ id: rows[0] }, attrs)
+        })
     },
 
     // Updates a specific record by its id
