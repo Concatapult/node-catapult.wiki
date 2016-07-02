@@ -86,7 +86,7 @@ var db = require('../db.js')
 var Promise = require('bluebird')
 
 
-module.exports = function (modelName, tablename, extras) {
+module.exports = function (modelName, tablename) {
 
    // Initialize with methods common across all models
    var Model = {
@@ -137,23 +137,20 @@ module.exports = function (modelName, tablename, extras) {
 
 
   // Custom Errors (useful for handling via Promise#catch)
-  Model.NotFound = function NotFound() {
-    Error.captureStackTrace(this, this.constructor)
-    this.name = 'NotFound'
-    this.message = modelName + ': not found.'
+  Model.NotFound = class NotFound extends Error {
+    constructor() {
+      super(`${modelName}: not found.`)
+      this.name = 'InvalidSignup'
+    }
   }
-  util.inherits(Model.NotFound, Error)
-
-
-  Model.InvalidArgument = function InvalidArgument(message) {
-    Error.captureStackTrace(this, this.constructor)
-    this.name = 'InvalidArgument'
-    this.message = modelName + ': ' + message
+  Model.InvalidArgument = class InvalidArgument extends Error {
+    constructor(message) {
+      super(`${modelName}: ${message}`)
+      this.name = 'InvalidSignup'
+    }
   }
-  util.inherits(Model.InvalidArgument, Error)
 
-  // Finally, mix in any extra methods from caller (see next section for an example)
-  return Object.assign(Model, extras)
+  return Model
 }
 ```
 
@@ -171,30 +168,28 @@ var Promise = require('bluebird')
 var createModel = require('../lib/create-model')
 
 
-var User = module.exports = createModel('User', 'users', {
+var User = module.exports = createModel('User', 'users')
 
-  signIn: function (username, password) {
-    return User.findBy({ username: username })
-      .then(function(user) {
-        // In a real app the user's password would be encrypted
-        if (user.password === password) {
-          return user
-        }
-        else {
-          return Promise.reject(new User.InvalidCredentials())
-        }
-      })
-  }
-
-})
+User.signIn = function (username, password) {
+  return User.findBy({ username: username })
+    .then(function(user) {
+      // In a real app the user's password would be encrypted
+      if (user.password === password) {
+        return user
+      }
+      else {
+        return Promise.reject(new User.InvalidCredentials())
+      }
+    })
+}
 
 // Another custom error
-User.InvalidCredentials = function InvalidCredentials() {
-  Error.captureStackTrace(this, this.constructor)
-  this.name = 'InvalidCredentials'
-  this.message = modelName + ': not found.'
+User.InvalidCredentials = class InvalidCredentials extends Error {
+  constructor() {
+    super(`invalid_credentials`)
+    this.name = 'InvalidCredentials'
+  }
 }
-util.inherits(User.InvalidCredentials, Error)
 ```
 
 Now when you require this file, you can use `.signIn`, as well as all the other common model methods you define (`.create`, `.all`, etc.).
