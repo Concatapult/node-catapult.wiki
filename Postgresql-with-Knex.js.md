@@ -82,14 +82,15 @@ db.deleteEverything = function () {
 Write the following in `server/lib/create-model.js`:
 
 ```javascript
-var db = require('../db.js')
+"use strict"
+var db = require('./db.js')
 var Promise = require('bluebird')
 
 
 module.exports = function (modelName, tablename) {
 
-   // Initialize with methods common across all models
-   var Model = {
+  // Initialize with methods common across all models
+  var Model = {
 
     all: function () {
       return db(tablename).select('*')
@@ -149,11 +150,12 @@ module.exports = function (modelName, tablename) {
   Model.InvalidArgument = class InvalidArgument extends Error {
     constructor(message) {
       super(`${modelName}: ${message}`)
-      this.name = 'InvalidSignup'
+      this.name = 'InvalidArgument'
     }
   }
 
-  return Model
+  // Return an object with Model as its prototype to make overriding easier
+  return Object.create(Model)
 }
 ```
 
