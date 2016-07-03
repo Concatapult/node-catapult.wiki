@@ -155,7 +155,9 @@ module.exports = function (modelName, tablename) {
   }
 
   // Return an object with Model as its prototype to make overriding easier
-  return Object.create(Model)
+  var finalModel = Object.create(Model)
+  finalModel.methods = Model
+  return finalModel
 }
 ```
 
