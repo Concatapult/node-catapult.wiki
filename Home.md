@@ -9,7 +9,7 @@ Welcome to the node-catapult wiki! Here you will find useful snippets for gettin
 
 - [ES6 / Babel](https://github.com/mindeavor/node-catapult/wiki/ES6-Babel-Support)
 - [Setting up React](https://github.com/mindeavor/node-catapult/wiki/Setting-Up-React)
-- [LESS](https://github.com/mindeavor/node-catapult/wiki/LESS-Support)
+- [LESS CSS](https://github.com/mindeavor/node-catapult/wiki/LESS-Support)
 - [SASS](https://github.com/mindeavor/node-catapult/wiki/SASS-Support)
 - [Multiple Browserify Bundles](https://github.com/mindeavor/node-catapult/wiki/Multiple-Browserify-Bundles)
 
