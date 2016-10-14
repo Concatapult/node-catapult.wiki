@@ -12,7 +12,7 @@ Then add to your browser transform in `server/index.js`:
 +    }))
 ```
 
-And that's it! Now you can start using react in `client/app.js`. Here's a starting point:
+And that's it! Now you can start using react in `client/app.js`. Here's a starting point (replace the code in `client/app.js` with the following):
 
 ```js
 // client/app.js
